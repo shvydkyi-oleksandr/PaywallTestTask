@@ -11,7 +11,7 @@ A subscription paywall for a fictional monthly LEGO crate, built from the Figma 
 ## Running it
 
 - Open `PaywallTestTask.xcodeproj` in Xcode 26 or later and run the `PaywallTestTask` scheme on an iPhone simulator. Developed with Xcode 27.2.
-- **Built with Xcode 26.0.1** (17A400) in [GitHub Actions](https://github.com/shvydkyi-oleksandr/PaywallTestTask/actions/runs/47205898489).
+- **Built and tested with Xcode 26.0.1** in [GitHub Actions](https://github.com/shvydkyi-oleksandr/PaywallTestTask/actions/workflows/xcode-26.yml): every push builds the app and runs the unit and UI tests on an iPhone simulator.
 - The app supports iOS 16 and later. It has no third-party dependencies.
 - **Verified on iPhone 8 Plus running iOS 16.7.16**. The app launched and displayed the Ukrainian paywall.
 - The paywall is the first screen at launch.
@@ -74,7 +74,7 @@ PaywallTestTask/
 
 Both test targets require iOS 17 or later. Use an installed iPhone simulator from the destinations list.
 
-Both suites passed with Xcode 27.2 (27B52) on an iPhone 18 Pro Max simulator running iOS 27.2 (24B8117).
+Both suites passed with Xcode 27.2 (27B52) on an iPhone 18 Pro Max simulator running iOS 27.2 (24B8117). GitHub Actions runs them again with Xcode 26.0.1 on every push.
 
 ```bash
 xcodebuild -project PaywallTestTask.xcodeproj -scheme PaywallTestTask -showdestinations

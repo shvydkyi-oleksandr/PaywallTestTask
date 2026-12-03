@@ -84,6 +84,7 @@ The task requires Xcode 26+, but the project was created in Xcode 27. To keep it
 
 - `PaywallTestTask.xcodeproj/project.pbxproj` is in the classic format (Project Format "Xcode 16.0", converted with `xcodebuild -convert-project "Xcode 16.0"`) with `objectVersion = 77` set by hand. Do not convert it back to Xcode 27's `project.xcproj` format.
 - Xcode 27 rewrites `objectVersion` to `110` whenever it saves the project file. That happens when a build setting, target or package changes, but has also happened while the project was simply open in Xcode as files changed on disk. Before committing, always check with `grep objectVersion PaywallTestTask.xcodeproj/project.pbxproj` and set `objectVersion = 77;` again if needed, or Xcode 26 will refuse to open the project.
+- `.github/workflows/xcode-26.yml` runs on every push: it fails if `objectVersion` isn't 77, then builds the app and runs the unit and UI tests with Xcode 26.0.1 on an iPhone simulator.
 - Code must compile with Xcode 26's toolchain (iOS 26 SDK, Swift 6.2). Do not use iOS 27 SDK APIs, Xcode 27-only APIs such as `@ContentBuilder` or `alert(_:item:)`, or newer Swift language features, even behind `#available`: an availability check cannot make an older SDK recognize a declaration it does not have.
 
 ## Commands

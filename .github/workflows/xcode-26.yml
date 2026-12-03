@@ -1,0 +1,64 @@
+name: Xcode 26
+
+# The task requires Xcode 26 or later, while the project is developed with Xcode 27. This builds the app and
+# runs the unit and UI tests with the oldest supported Xcode, on every push.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test with Xcode 26.0.1
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.0.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Confirm the Xcode version
+        run: |
+          xcodebuild -version | tee "$RUNNER_TEMP/xcode-version.txt"
+          grep -Fx 'Xcode 26.0.1' "$RUNNER_TEMP/xcode-version.txt"
+
+      - name: Check that Xcode 26 can open the project
+        # Xcode 27 rewrites objectVersion to 110 when it saves the project, and Xcode 26 refuses to open that.
+        run: grep -F 'objectVersion = 77;' PaywallTestTask.xcodeproj/project.pbxproj
+
+      - name: Pick an iPhone simulator
+        id: simulator
+        run: |
+          udid=$(xcrun simctl list devices available --json \
+            | jq -r '.devices | to_entries | map(select(.key | contains("iOS"))) | sort_by(.key) | reverse
+                | .[].value[] | select(.name | startswith("iPhone")) | .udid' \
+            | head -n 1)
+          if [ -z "$udid" ]; then
+            echo "No iPhone simulator is available."
+            xcrun simctl list runtimes
+            exit 1
+          fi
+          xcrun simctl list devices | grep "$udid"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run the unit and UI tests
+        env:
+          SIMULATOR_ID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          xcodebuild -project PaywallTestTask.xcodeproj \
+            -scheme PaywallTestTask \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath "$RUNNER_TEMP/TestResults.xcresult" \
+            test
+
+      - name: Upload the test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TestResults
+          path: ${{ runner.temp }}/TestResults.xcresult
