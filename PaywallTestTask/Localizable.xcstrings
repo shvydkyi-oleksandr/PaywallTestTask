@@ -1,0 +1,852 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "alert.ok" : {
+      "comment" : "Button that dismisses an alert.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "alert.purchaseFailed.title" : {
+      "comment" : "Alert title when a purchase fails.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase Failed"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося оформити покупку"
+          }
+        }
+      }
+    },
+    "alert.purchaseSucceeded.message" : {
+      "comment" : "Alert message after buying a plan without a trial. The purchase is simulated in this demo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your subscription is active. This was a simulated purchase, so nothing was charged."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підписку активовано. Це імітація покупки, тож кошти не списано."
+          }
+        }
+      }
+    },
+    "alert.purchaseSucceeded.title" : {
+      "comment" : "Alert title after a successful purchase.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to Premium Bricks!"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вітаємо в Premium Bricks!"
+          }
+        }
+      }
+    },
+    "alert.purchaseSucceeded.trialMessage" : {
+      "comment" : "Alert message after starting a free trial. %lld is the number of trial days. The purchase is simulated in this demo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your %lld-day free trial has started. This was a simulated purchase, so nothing was charged."
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Безкоштовний період на %lld дні розпочато. Це імітація покупки, тож кошти не списано."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Безкоштовний період на %lld днів розпочато. Це імітація покупки, тож кошти не списано."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Безкоштовний період на %lld день розпочато. Це імітація покупки, тож кошти не списано."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Безкоштовний період на %lld дня розпочато. Це імітація покупки, тож кошти не списано."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "alert.restoreFailed.title" : {
+      "comment" : "Alert title when restoring purchases fails.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Failed"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося відновити покупки"
+          }
+        }
+      }
+    },
+    "alert.restoreSucceeded.message" : {
+      "comment" : "Alert message after restoring purchases.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Premium Bricks subscription is active again."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вашу підписку Premium Bricks знову активовано."
+          }
+        }
+      }
+    },
+    "alert.restoreSucceeded.title" : {
+      "comment" : "Alert title after restoring purchases.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases Restored"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покупки відновлено"
+          }
+        }
+      }
+    },
+    "error.nothingToRestore" : {
+      "comment" : "Alert message when there are no purchases to restore. “Apple Account” is Apple's name for the user's account.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't find any previous purchases for this Apple Account."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не знайдено попередніх покупок для цього облікового запису Apple."
+          }
+        }
+      }
+    },
+    "error.paymentFailed" : {
+      "comment" : "Alert message when a payment fails.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your payment couldn't be completed, and you haven't been charged. Please try again."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося завершити оплату, кошти не списано. Спробуйте ще раз."
+          }
+        }
+      }
+    },
+    "error.purchaseCancelled" : {
+      "comment" : "Error text when the user closes the store sheet. Not normally shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase was cancelled."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покупку скасовано."
+          }
+        }
+      }
+    },
+    "feature.cancel.subtitle" : {
+      "comment" : "Benefit row detail under “Cancel anytime”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No questions, no fees"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без запитань і комісій"
+          }
+        }
+      }
+    },
+    "feature.cancel.title" : {
+      "comment" : "Benefit row title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel anytime"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасування будь-коли"
+          }
+        }
+      }
+    },
+    "feature.guides.subtitle" : {
+      "comment" : "Benefit row detail under “Exclusive build guides”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step-by-step in the companion app"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покроково в супровідному застосунку"
+          }
+        }
+      }
+    },
+    "feature.guides.title" : {
+      "comment" : "Benefit row title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exclusive build guides"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ексклюзивні інструкції"
+          }
+        }
+      }
+    },
+    "feature.pieces.subtitle" : {
+      "comment" : "Benefit row detail under “500+ curated pieces”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hand-picked for each build set"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підібрані вручну для кожного набору"
+          }
+        }
+      }
+    },
+    "feature.pieces.title" : {
+      "comment" : "Benefit row title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "500+ curated pieces"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "500+ добірних деталей"
+          }
+        }
+      }
+    },
+    "feature.shipping.subtitle" : {
+      "comment" : "Benefit row detail under “Free shipping, monthly”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New crate at your door every month"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новий ящик під дверима щомісяця"
+          }
+        }
+      }
+    },
+    "feature.shipping.title" : {
+      "comment" : "Benefit row title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free shipping, monthly"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовна доставка щомісяця"
+          }
+        }
+      }
+    },
+    "footer.continue" : {
+      "comment" : "Main button when the selected plan has no free trial.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продовжити"
+          }
+        }
+      }
+    },
+    "footer.privacyPolicy" : {
+      "comment" : "Footer link to the privacy policy. Keep it short: three links share one line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфіденційність"
+          }
+        }
+      }
+    },
+    "footer.purchasing" : {
+      "comment" : "Accessibility label of the main button while a purchase is in progress.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchasing"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформлення покупки"
+          }
+        }
+      }
+    },
+    "footer.renewalTerms" : {
+      "comment" : "Subscription small print under the main button. “Settings” is the iOS Settings app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-renews at the price above until canceled in Settings. Cancel at least 24h before renewal."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поновлюється автоматично за цією ціною. Скасуйте в Параметрах щонайменше за 24 год до поновлення."
+          }
+        }
+      }
+    },
+    "footer.restorePurchases" : {
+      "comment" : "Footer link that restores earlier purchases.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновити покупки"
+          }
+        }
+      }
+    },
+    "footer.restoringPurchases" : {
+      "comment" : "Accessibility label of the restore link while restoring.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restoring Purchases"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновлення покупок"
+          }
+        }
+      }
+    },
+    "footer.startFreeTrial" : {
+      "comment" : "Main button when the selected plan has a free trial.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Free Trial"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спробувати безкоштовно"
+          }
+        }
+      }
+    },
+    "footer.termsOfUse" : {
+      "comment" : "Footer link to the terms of use. Keep it short: three links share one line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of Use"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Умови"
+          }
+        }
+      }
+    },
+    "home.freeTitle" : {
+      "comment" : "Placeholder screen title when the user closed the paywall without subscribing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're on the free plan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вас безкоштовний план"
+          }
+        }
+      }
+    },
+    "home.note" : {
+      "comment" : "Placeholder screen note explaining it stands in for the real app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This screen stands in for the rest of the app."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей екран замінює решту застосунку."
+          }
+        }
+      }
+    },
+    "home.showPaywall" : {
+      "comment" : "Button on the placeholder screen that opens the subscription screen again.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Paywall Again"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знову показати підписку"
+          }
+        }
+      }
+    },
+    "home.subscribedTitle" : {
+      "comment" : "Placeholder screen title when the user is subscribed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium Bricks is active"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium Bricks активовано"
+          }
+        }
+      }
+    },
+    "paywall.close" : {
+      "comment" : "Accessibility label of the round close button over the artwork.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрити"
+          }
+        }
+      }
+    },
+    "paywall.subtitle" : {
+      "comment" : "Paywall subtitle under the product name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A curated crate of LEGO pieces, delivered to your door every month."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щомісячний ящик добірних деталей LEGO з доставкою до ваших дверей."
+          }
+        }
+      }
+    },
+    "paywall.title" : {
+      "comment" : "Paywall title; the product name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium Bricks"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium Bricks"
+          }
+        }
+      }
+    },
+    "plan.badge.bestValue" : {
+      "comment" : "Small badge on the yearly plan. Write it in capitals.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BEST VALUE"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ВИГІДНО"
+          }
+        }
+      }
+    },
+    "plan.detail.billedMonthly" : {
+      "comment" : "Detail for a monthly plan without a trial.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Billed monthly"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щомісячна оплата"
+          }
+        }
+      }
+    },
+    "plan.detail.billedYearly" : {
+      "comment" : "Detail for a yearly plan without a trial or monthly price.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Billed yearly"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щорічна оплата"
+          }
+        }
+      }
+    },
+    "plan.detail.freeTrialMonthly" : {
+      "comment" : "Monthly plan detail. %lld is the number of free trial days.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld-day free trial, then billed monthly"
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld дні безкоштовно, далі щомісячна оплата"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld днів безкоштовно, далі щомісячна оплата"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld день безкоштовно, далі щомісячна оплата"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld дня безкоштовно, далі щомісячна оплата"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan.detail.freeTrialYearly" : {
+      "comment" : "Yearly plan detail. %lld is the number of free trial days.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld-day free trial, then billed yearly"
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld дні безкоштовно, далі щорічна оплата"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld днів безкоштовно, далі щорічна оплата"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld день безкоштовно, далі щорічна оплата"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld дня безкоштовно, далі щорічна оплата"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan.detail.monthlyEquivalent" : {
+      "comment" : "Yearly plan detail. %@ is the yearly price divided by 12, already formatted, for example “$10.83”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / month"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@/міс."
+          }
+        }
+      }
+    },
+    "plan.detail.monthlyEquivalentWithSavings" : {
+      "comment" : "Yearly plan detail. %1$@ is the price per month, for example “$10.83”; %2$@ is the saving, for example “30%”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ / month  |  Save %2$@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@/міс. · економія %2$@"
+          }
+        }
+      }
+    },
+    "plan.monthly.name" : {
+      "comment" : "Name of the monthly subscription plan on its card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щомісячна"
+          }
+        }
+      }
+    },
+    "plan.yearly.name" : {
+      "comment" : "Name of the yearly subscription plan on its card.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yearly"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щорічна"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}
