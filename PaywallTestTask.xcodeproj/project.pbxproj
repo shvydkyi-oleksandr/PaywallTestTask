@@ -1,0 +1,562 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		2EA8CBEF01617BED4914C74C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EC91727D5D3FB5596DCCF864 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6DA8C09E30C1DC63002011B3;
+			remoteInfo = PaywallTestTask;
+		};
+		8F90FC7565D8856F1B20A707 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EC91727D5D3FB5596DCCF864 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6DA8C09E30C1DC63002011B3;
+			remoteInfo = PaywallTestTask;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		6DA8C09F30C1DC63002011B3 /* PaywallTestTask.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PaywallTestTask.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6DA8C0AC30C1DC66002011B3 /* PaywallTestTaskTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PaywallTestTaskTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6DA8C0B630C1DC66002011B3 /* PaywallTestTaskUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PaywallTestTaskUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0B6A7D5D7E648955664D5366 /* PaywallTestTaskUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PaywallTestTaskUITests;
+			sourceTree = "<group>";
+		};
+		17D3156AD6E637568372DFD8 /* PaywallTestTaskTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PaywallTestTaskTests;
+			sourceTree = "<group>";
+		};
+		366DF7339D0F97864413CEA6 /* PaywallTestTask */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PaywallTestTask;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		178D28DABEAE40C79F333786 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		9067990365BEAC509D764122 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		C381E00D789039F8060D39B2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6EA9942FA4B344DC52A87726 = {
+			isa = PBXGroup;
+			children = (
+				366DF7339D0F97864413CEA6 /* PaywallTestTask */,
+				17D3156AD6E637568372DFD8 /* PaywallTestTaskTests */,
+				0B6A7D5D7E648955664D5366 /* PaywallTestTaskUITests */,
+				F0DAF462D6FA92BB606D616F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F0DAF462D6FA92BB606D616F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6DA8C09F30C1DC63002011B3 /* PaywallTestTask.app */,
+				6DA8C0AC30C1DC66002011B3 /* PaywallTestTaskTests.xctest */,
+				6DA8C0B630C1DC66002011B3 /* PaywallTestTaskUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6DA8C09E30C1DC63002011B3 /* PaywallTestTask */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B3E801CEA34D40174E40267E /* Build configuration list for PBXNativeTarget "PaywallTestTask" */;
+			buildPhases = (
+				120BF80817FF5E23F550FB94 /* Sources */,
+				9067990365BEAC509D764122 /* Frameworks */,
+				74E8DF0D1C6E9016DBD15651 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				366DF7339D0F97864413CEA6 /* PaywallTestTask */,
+			);
+			name = PaywallTestTask;
+			productName = PaywallTestTask;
+			productReference = 6DA8C09F30C1DC63002011B3 /* PaywallTestTask.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6DA8C0AB30C1DC66002011B3 /* PaywallTestTaskTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2EB5BA804B925F0D568E9C90 /* Build configuration list for PBXNativeTarget "PaywallTestTaskTests" */;
+			buildPhases = (
+				543200FD87C494613F8FFFD5 /* Sources */,
+				178D28DABEAE40C79F333786 /* Frameworks */,
+				FEA891F02DFD37788397C9A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D3FDF65676E89B02E2C7B5D7 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				17D3156AD6E637568372DFD8 /* PaywallTestTaskTests */,
+			);
+			name = PaywallTestTaskTests;
+			productName = PaywallTestTaskTests;
+			productReference = 6DA8C0AC30C1DC66002011B3 /* PaywallTestTaskTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6DA8C0B530C1DC66002011B3 /* PaywallTestTaskUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D27482F7F06E6837B7F5E24F /* Build configuration list for PBXNativeTarget "PaywallTestTaskUITests" */;
+			buildPhases = (
+				25A7AB357BE78A66CF5ACE04 /* Sources */,
+				C381E00D789039F8060D39B2 /* Frameworks */,
+				F8F570D84B7159C74A023FC0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				91536A6ABC38BAF446A55CFB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0B6A7D5D7E648955664D5366 /* PaywallTestTaskUITests */,
+			);
+			name = PaywallTestTaskUITests;
+			productName = PaywallTestTaskUITests;
+			productReference = 6DA8C0B630C1DC66002011B3 /* PaywallTestTaskUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EC91727D5D3FB5596DCCF864 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					6DA8C0AB30C1DC66002011B3 = {
+						TestTargetID = 6DA8C09E30C1DC63002011B3;
+					};
+					6DA8C0B530C1DC66002011B3 = {
+						TestTargetID = 6DA8C09E30C1DC63002011B3;
+					};
+				};
+			};
+			buildConfigurationList = 86780F06427674F00D4E2F2A /* Build configuration list for PBXProject "PaywallTestTask" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				uk,
+			);
+			mainGroup = 6EA9942FA4B344DC52A87726;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F0DAF462D6FA92BB606D616F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6DA8C09E30C1DC63002011B3 /* PaywallTestTask */,
+				6DA8C0AB30C1DC66002011B3 /* PaywallTestTaskTests */,
+				6DA8C0B530C1DC66002011B3 /* PaywallTestTaskUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		74E8DF0D1C6E9016DBD15651 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		F8F570D84B7159C74A023FC0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		FEA891F02DFD37788397C9A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		120BF80817FF5E23F550FB94 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		25A7AB357BE78A66CF5ACE04 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		543200FD87C494613F8FFFD5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		91536A6ABC38BAF446A55CFB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6DA8C09E30C1DC63002011B3 /* PaywallTestTask */;
+			targetProxy = 8F90FC7565D8856F1B20A707 /* PBXContainerItemProxy */;
+		};
+		D3FDF65676E89B02E2C7B5D7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6DA8C09E30C1DC63002011B3 /* PaywallTestTask */;
+			targetProxy = 2EA8CBEF01617BED4914C74C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		467BB80245A1EC25834E0EB8 /* Debug configuration for PBXProject "PaywallTestTask" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = HYZ9568K4C;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		86013767E42C5DCFD8656D32 /* Release configuration for PBXNativeTarget "PaywallTestTask" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HYZ9568K4C;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrshvydkyi.PaywallTestTask.PaywallTestTask;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AF05E41BAD104EE17B74167D /* Release configuration for PBXProject "PaywallTestTask" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = HYZ9568K4C;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C5C962D720D292241152D717 /* Debug configuration for PBXNativeTarget "PaywallTestTaskUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HYZ9568K4C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrshvydkyi.PaywallTestTask.PaywallTestTaskUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PaywallTestTask;
+			};
+			name = Debug;
+		};
+		CD7FB471004B73C84F7E9F56 /* Debug configuration for PBXNativeTarget "PaywallTestTaskTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HYZ9568K4C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrshvydkyi.PaywallTestTask.PaywallTestTaskTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PaywallTestTask.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PaywallTestTask";
+			};
+			name = Debug;
+		};
+		D9E1CFD379972FAC0057DE51 /* Release configuration for PBXNativeTarget "PaywallTestTaskTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HYZ9568K4C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrshvydkyi.PaywallTestTask.PaywallTestTaskTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PaywallTestTask.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PaywallTestTask";
+			};
+			name = Release;
+		};
+		F025D667FCC47E49B6EE800E /* Release configuration for PBXNativeTarget "PaywallTestTaskUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HYZ9568K4C;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrshvydkyi.PaywallTestTask.PaywallTestTaskUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PaywallTestTask;
+			};
+			name = Release;
+		};
+		FD5C0943EF3A8E90CE0A3DDC /* Debug configuration for PBXNativeTarget "PaywallTestTask" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HYZ9568K4C;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oleksandrshvydkyi.PaywallTestTask.PaywallTestTask;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2EB5BA804B925F0D568E9C90 /* Build configuration list for PBXNativeTarget "PaywallTestTaskTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD7FB471004B73C84F7E9F56 /* Debug configuration for PBXNativeTarget "PaywallTestTaskTests" */,
+				D9E1CFD379972FAC0057DE51 /* Release configuration for PBXNativeTarget "PaywallTestTaskTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		86780F06427674F00D4E2F2A /* Build configuration list for PBXProject "PaywallTestTask" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				467BB80245A1EC25834E0EB8 /* Debug configuration for PBXProject "PaywallTestTask" */,
+				AF05E41BAD104EE17B74167D /* Release configuration for PBXProject "PaywallTestTask" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		B3E801CEA34D40174E40267E /* Build configuration list for PBXNativeTarget "PaywallTestTask" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD5C0943EF3A8E90CE0A3DDC /* Debug configuration for PBXNativeTarget "PaywallTestTask" */,
+				86013767E42C5DCFD8656D32 /* Release configuration for PBXNativeTarget "PaywallTestTask" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		D27482F7F06E6837B7F5E24F /* Build configuration list for PBXNativeTarget "PaywallTestTaskUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5C962D720D292241152D717 /* Debug configuration for PBXNativeTarget "PaywallTestTaskUITests" */,
+				F025D667FCC47E49B6EE800E /* Release configuration for PBXNativeTarget "PaywallTestTaskUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EC91727D5D3FB5596DCCF864 /* Project object */;
+	validationLevel = 1;
+}
