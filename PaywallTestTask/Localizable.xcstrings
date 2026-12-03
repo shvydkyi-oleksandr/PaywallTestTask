@@ -1,6 +1,24 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "alert.legalDocumentPlaceholder" : {
+      "comment" : "Message shown when a legal document is selected in the demo.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This demo shows a placeholder for the legal document."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У цьому демо замість юридичного документа показано заглушку."
+          }
+        }
+      }
+    },
     "alert.ok" : {
       "comment" : "Button that dismisses an alert.",
       "extractionState" : "manual",

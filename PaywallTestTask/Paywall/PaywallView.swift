@@ -2,8 +2,8 @@ import SwiftUI
 
 struct PaywallView: View {
     @StateObject private var viewModel: PaywallViewModel
-    @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .body) private var minimumHeightForPinnedFooter: CGFloat = 720
 
     init(
         configuration: PaywallConfiguration,
@@ -22,6 +22,32 @@ struct PaywallView: View {
     }
 
     var body: some View {
+        GeometryReader { viewport in
+            let pinsFooter = viewport.size.height >= minimumHeightForPinnedFooter
+                && !dynamicTypeSize.isAccessibilitySize
+
+            paywallContent(pinsFooter: pinsFooter)
+        }
+        .overlay(alignment: .topTrailing) {
+            CloseButton(action: viewModel.close)
+                .padding(.trailing, 8)
+        }
+        .background(Theme.background)
+        .disabled(viewModel.isBusy)
+        .onAppear(perform: viewModel.paywallAppeared)
+        .alert(
+            Text(viewModel.alert?.title ?? ""),
+            isPresented: $viewModel.isShowingAlert,
+            presenting: viewModel.alert
+        ) { _ in
+            Button(.alertOk, role: .cancel) {}
+        } message: { alert in
+            Text(alert.message)
+        }
+    }
+
+    /// On short screens, scrolling reveals the prices before the purchase button.
+    private func paywallContent(pinsFooter: Bool) -> some View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
@@ -71,32 +97,10 @@ struct PaywallView: View {
                     .background(Theme.background)
             }
         }
-        .overlay(alignment: .topTrailing) {
-            CloseButton(action: viewModel.close)
-                .padding(.trailing, 8)
-        }
-        .background(Theme.background)
-        .disabled(viewModel.isBusy)
-        .onAppear(perform: viewModel.paywallAppeared)
-        .alert(
-            Text(viewModel.alert?.title ?? ""),
-            isPresented: $viewModel.isShowingAlert,
-            presenting: viewModel.alert
-        ) { _ in
-            Button(.alertOk, role: .cancel) {}
-        } message: { alert in
-            Text(alert.message)
-        }
     }
 
     private var configuration: PaywallConfiguration {
         viewModel.configuration
-    }
-
-    /// Keeps the button on screen at standard text sizes. At accessibility sizes a pinned footer would
-    /// cover most of the screen, so it scrolls with the content instead.
-    private var pinsFooter: Bool {
-        dynamicTypeSize.isAccessibilitySize == false
     }
 
     private func footer() -> PaywallFooterView {
@@ -105,7 +109,7 @@ struct PaywallView: View {
             state: viewModel.state,
             onPurchase: purchase,
             onRestore: restore,
-            onOpenLegalDocument: open
+            onShowLegalDocument: viewModel.showLegalDocument
         )
     }
 
@@ -119,11 +123,6 @@ struct PaywallView: View {
         Task {
             await viewModel.restorePurchases()
         }
-    }
-
-    private func open(_ document: LegalDocument) {
-        viewModel.legalDocumentOpened(document)
-        openURL(configuration.url(for: document))
     }
 }
 
@@ -141,9 +140,8 @@ struct PaywallView: View {
         .environment(\.dynamicTypeSize, .accessibility5)
 }
 
-/// iPhone SE size (375 × 667), the smallest screen that runs iOS 16: the plans scroll under the pinned
-/// button. A frame rather than the `.fixedLayout` preview trait, which needs iOS 17; it leaves out the
-/// SE's status bar, so pick an iPhone SE in the canvas's device menu for an exact check.
+/// iPhone SE size (375 × 667): the plans and footer scroll together.
+/// Pick an iPhone SE in the canvas device menu to include the status bar.
 #Preview("Small screen") {
     makePreviewPaywall()
         .frame(width: 375, height: 667)

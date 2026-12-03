@@ -39,7 +39,7 @@ The mockup has two frames that differ only in which plan is selected.
 
 The mockup does not specify what the close button does, which plan is selected by default, how error and success are shown, or the layout at large Dynamic Type sizes. The decisions made are listed in the README.
 
-"Save 30%" matches the mockup, by the user's decision, although the prices give 27.7% ($129.99 against 12 × $14.99). It comes from `advertisedSavings: 0.3` on the yearly plan; a plan without that figure gets a calculated saving, rounded down by the shared `.savings` format style. The README explains this and the other assumptions; keep it in step when behavior changes.
+The app calculates the yearly saving from the displayed prices. $129.99 against 12 × $14.99 gives 27.7%, which the shared `.savings` format style rounds down to 27%.
 
 ## Architecture
 
@@ -48,8 +48,8 @@ MVVM with protocol-based services. The README's Architecture section is written 
 - `RootView` (in `App/`) starts on `PaywallView`. Closing the paywall or subscribing switches to `HomePlaceholderView`, which can reopen it. `RootView` keeps one `MockPurchaseService` for the session, so a restore after a purchase succeeds.
 - `PaywallViewModel` is an `ObservableObject` (`@Observable` needs iOS 17). It owns the selected plan and `PurchaseState` (`idle`, `loading`, `success`, `failure`, each with a `PurchaseOperation` of purchase or restore), and derives `callToAction`, `detail(for:)` (a `PlanDetail` case that the view formats), `savings(for:)` and the `alert`. Ignore all input while `isBusy`. Dismissing the alert drives the flow through the `isShowingAlert` setter: after success the paywall closes; after failure it returns to idle.
 - `PurchaseService` and `AnalyticsService` are protocols. `MockPurchaseService` waits 1.5 seconds; purchases fail when launched with `-MockPurchaseFails YES`, and restore fails until something has been bought. `PurchaseError.cancelled` returns to idle without an alert.
-- All copy, features, plans, the default plan and the legal URLs live in `PaywallConfiguration.premiumBricks`, not in the views.
-- `PaywallView` pins `PaywallFooterView` (button, renewal text, links) with `safeAreaInset` at standard text sizes, and moves it into the scroll content at accessibility sizes. The footer uses `fixedSize(vertical:)`; without it, its `ViewThatFits` link row falls back to the stacked layout.
+- `PaywallConfiguration.premiumBricks` holds the copy, features, plans, and default plan. Terms and Privacy show localized demo alerts and emit `legal_document_tapped`.
+- `PaywallView` pins `PaywallFooterView` with `safeAreaInset` on taller layouts at standard text sizes. On short screens and at accessibility text sizes, the footer scrolls after the plans. The footer uses `fixedSize(vertical:)` to preserve the intended `ViewThatFits` link layout.
 - `PlanCard` lays out its name row, detail and price with `PlanCardLayout`, a custom `Layout` that picks the first arrangement that fits: the mockup's (price centered on the right, detail on one line), price beside the plan name with a full-width detail (used for Ukrainian), or fully stacked (accessibility sizes).
 - `PaywallHeaderView` crops the hero to its top 222 of 270 points (`scaledToFill` in a shorter frame, clipped) and draws the rest of the fade behind the title. Text must not overlap the image's frame: the accessibility audit measures text contrast against the artwork and fails it.
 - Check layout changes on a 390×844 simulator (iPhone 17e) in both languages: at the default text size everything fits without scrolling. Launch in Ukrainian with `xcrun simctl launch <device> com.oleksandrshvydkyi.PaywallTestTask.PaywallTestTask -AppleLanguages '(uk)' -AppleLocale uk_UA`. Also check the largest accessibility size (`xcrun simctl ui <device> content_size accessibility-extra-extra-extra-large`, then reset to `large`).
@@ -64,11 +64,11 @@ MVVM with protocol-based services. The README's Architecture section is written 
 
 ## Localization
 
-- All user-facing text lives in `PaywallTestTask/Localizable.xcstrings` (English source, Ukrainian translation). Never put string literals in `Text`, `Button`, `Label` or `String(localized:)`; analytics names and log messages stay in code.
+- All user-facing text lives in `PaywallTestTask/Localizable.xcstrings` (English source, Ukrainian translation). Use generated symbols for view strings. `PurchaseError.errorDescription` uses catalog keys directly because Swift 6.2 isolates the generated symbols in this target. Analytics names and log messages stay in code.
 - To add a string, add a key with `"extractionState" : "manual"`, a translator comment, and both `en` and `uk` values, then use the symbol Xcode generates at build time: `paywall.title` becomes `.paywallTitle`, and a key with format specifiers becomes a function with unlabeled arguments, such as `.planDetailFreeTrialMonthly(days)`. Use positional specifiers (`%1$@`, `%2$@`) when a string has more than one argument. Ukrainian strings with counts need plural variations (`one`, `few`, `many`, `other`).
 - Format prices and percentages in Swift with the view's `@Environment(\.locale)` and pass them in as `%@` arguments; see `PlanDetailText`.
 - Keep Ukrainian copy short where space is tight: the footer links must share one line, and the screen must fit 390×844.
-- The project's `knownRegions` includes `uk`. Tests compare against `String(localized: .symbol)` rather than English text.
+- The project's `knownRegions` includes `uk`. Unit tests use localized strings for alert assertions. UI tests launch an explicit language and assert the displayed copy.
 
 ## Build settings that affect code
 

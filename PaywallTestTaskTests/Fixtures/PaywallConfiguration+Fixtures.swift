@@ -3,7 +3,7 @@ import Foundation
 
 extension PaywallConfiguration {
     /// The Premium Bricks copy with a custom set of plans.
-    static func fixture(plans: [SubscriptionPlan]) -> PaywallConfiguration {
+    @MainActor static func fixture(plans: [SubscriptionPlan]) -> PaywallConfiguration {
         let base = PaywallConfiguration.premiumBricks
 
         return PaywallConfiguration(
@@ -11,9 +11,7 @@ extension PaywallConfiguration {
             subtitle: base.subtitle,
             features: base.features,
             plans: plans,
-            defaultPlanID: plans[0].id,
-            termsOfUseURL: base.termsOfUseURL,
-            privacyPolicyURL: base.privacyPolicyURL
+            defaultPlanID: plans[0].id
         )
     }
 }

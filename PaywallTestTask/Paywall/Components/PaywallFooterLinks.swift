@@ -5,7 +5,7 @@ struct PaywallFooterLinks: View {
     let axis: Axis
     let isRestoring: Bool
     let onRestore: () -> Void
-    let onOpenLegalDocument: (LegalDocument) -> Void
+    let onShowLegalDocument: (LegalDocument) -> Void
 
     var body: some View {
         layout {
@@ -22,9 +22,13 @@ struct PaywallFooterLinks: View {
             .accessibilityLabel(Text(isRestoring ? .footerRestoringPurchases : .footerRestorePurchases))
             .accessibilityIdentifier("paywall.restoreButton")
 
-            Button(.footerTermsOfUse, action: openTermsOfUse)
+            Button(LegalDocument.termsOfUse.title) {
+                onShowLegalDocument(.termsOfUse)
+            }
 
-            Button(.footerPrivacyPolicy, action: openPrivacyPolicy)
+            Button(LegalDocument.privacyPolicy.title) {
+                onShowLegalDocument(.privacyPolicy)
+            }
         }
         .buttonStyle(FooterLinkButtonStyle())
         .font(.caption)
@@ -36,16 +40,8 @@ struct PaywallFooterLinks: View {
         case .vertical: AnyLayout(VStackLayout(spacing: 0))
         }
     }
-
-    private func openTermsOfUse() {
-        onOpenLegalDocument(.termsOfUse)
-    }
-
-    private func openPrivacyPolicy() {
-        onOpenLegalDocument(.privacyPolicy)
-    }
 }
 
 #Preview {
-    PaywallFooterLinks(axis: .horizontal, isRestoring: false, onRestore: {}, onOpenLegalDocument: { _ in })
+    PaywallFooterLinks(axis: .horizontal, isRestoring: false, onRestore: {}, onShowLegalDocument: { _ in })
 }

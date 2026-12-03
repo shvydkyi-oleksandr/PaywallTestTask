@@ -8,7 +8,7 @@ nonisolated enum AnalyticsEvent: Equatable, Sendable {
     case restoreStarted
     case restoreCompleted
     case restoreFailed(reason: String)
-    case legalDocumentOpened(LegalDocument)
+    case legalDocumentTapped(LegalDocument)
     case paywallClosed
 
     /// The event name in the snake_case style analytics tools expect.
@@ -23,7 +23,7 @@ nonisolated enum AnalyticsEvent: Equatable, Sendable {
         case .restoreStarted: "restore_started"
         case .restoreCompleted: "restore_completed"
         case .restoreFailed: "restore_failed"
-        case .legalDocumentOpened: "legal_document_opened"
+        case .legalDocumentTapped: "legal_document_tapped"
         case .paywallClosed: "paywall_closed"
         }
     }
@@ -37,7 +37,7 @@ nonisolated enum AnalyticsEvent: Equatable, Sendable {
             ["plan_id": planID, "reason": reason]
         case .restoreFailed(let reason):
             ["reason": reason]
-        case .legalDocumentOpened(let document):
+        case .legalDocumentTapped(let document):
             ["document": document.rawValue]
         case .paywallShown, .restoreStarted, .restoreCompleted, .paywallClosed:
             [:]

@@ -9,6 +9,7 @@ final class PaywallViewModel: ObservableObject {
 
     @Published private(set) var selectedPlan: SubscriptionPlan
     @Published private(set) var state = PurchaseState.idle
+    @Published private var legalAlert: PaywallAlert?
 
     private let purchaseService: any PurchaseService
     private let analytics: any AnalyticsService
@@ -57,14 +58,7 @@ final class PaywallViewModel: ObservableObject {
     }
 
     /// The fraction saved compared with paying for the monthly plan over the same period.
-    ///
-    /// Uses the plan's advertised figure when it has one. Otherwise it's calculated from the prices,
-    /// for example 0.277 for $129.99 a year against 12 × $14.99.
     func savings(for plan: SubscriptionPlan) -> Double? {
-        if let advertisedSavings = plan.advertisedSavings {
-            return advertisedSavings
-        }
-
         guard
             plan.period.months > 1,
             let monthlyPlan = configuration.plans.first(where: {
@@ -95,7 +89,9 @@ final class PaywallViewModel: ObservableObject {
             PaywallAlert(title: String(localized: .alertPurchaseFailedTitle), message: message)
         case .failure(.restore, let message):
             PaywallAlert(title: String(localized: .alertRestoreFailedTitle), message: message)
-        case .idle, .loading:
+        case .idle:
+            legalAlert
+        case .loading:
             nil
         }
     }
@@ -167,8 +163,14 @@ final class PaywallViewModel: ObservableObject {
         }
     }
 
-    func legalDocumentOpened(_ document: LegalDocument) {
-        analytics.track(.legalDocumentOpened(document))
+    func showLegalDocument(_ document: LegalDocument) {
+        guard state == .idle, legalAlert == nil else { return }
+
+        analytics.track(.legalDocumentTapped(document))
+        legalAlert = PaywallAlert(
+            title: String(localized: document.title),
+            message: String(localized: .alertLegalDocumentPlaceholder)
+        )
     }
 
     func close() {
@@ -185,7 +187,9 @@ final class PaywallViewModel: ObservableObject {
             onDismiss()
         case .failure:
             state = .idle
-        case .idle, .loading:
+        case .idle:
+            legalAlert = nil
+        case .loading:
             break
         }
     }

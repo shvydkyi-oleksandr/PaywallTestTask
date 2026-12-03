@@ -43,6 +43,6 @@ struct PlanDetailText: View {
 #Preview {
     VStack(alignment: .leading) {
         PlanDetailText(detail: .freeTrial(days: 7, period: .month))
-        PlanDetailText(detail: .monthlyEquivalent(price: Decimal(1_083) / 100, currencyCode: "USD", savings: 0.3))
+        PlanDetailText(detail: .monthlyEquivalent(price: Decimal(1_083) / 100, currencyCode: "USD", savings: 0.27735))
     }
 }

@@ -9,13 +9,4 @@ nonisolated struct PaywallConfiguration: Sendable {
     let plans: [SubscriptionPlan]
     /// The plan selected when the paywall opens.
     let defaultPlanID: SubscriptionPlan.ID
-    let termsOfUseURL: URL
-    let privacyPolicyURL: URL
-
-    func url(for document: LegalDocument) -> URL {
-        switch document {
-        case .termsOfUse: termsOfUseURL
-        case .privacyPolicy: privacyPolicyURL
-        }
-    }
 }

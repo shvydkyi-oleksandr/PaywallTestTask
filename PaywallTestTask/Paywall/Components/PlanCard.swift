@@ -70,16 +70,22 @@ struct PlanCard: View {
 
 /// Both plans as the paywall shows them, with Monthly selected.
 private func makePreviewCards() -> some View {
-    let plans = PaywallConfiguration.premiumBricks.plans
+    let viewModel = PaywallViewModel(
+        configuration: .premiumBricks,
+        purchaseService: MockPurchaseService(),
+        analytics: ConsoleAnalyticsService(),
+        onDismiss: {}
+    )
 
     return VStack(spacing: 10) {
-        PlanCard(
-            plan: plans[0],
-            detail: .monthlyEquivalent(price: plans[0].monthlyEquivalentPrice, currencyCode: "USD", savings: 0.3),
-            isSelected: false,
-            action: {}
-        )
-        PlanCard(plan: plans[1], detail: .freeTrial(days: 7, period: .month), isSelected: true, action: {})
+        ForEach(viewModel.configuration.plans) { plan in
+            PlanCard(
+                plan: plan,
+                detail: viewModel.detail(for: plan),
+                isSelected: plan == viewModel.selectedPlan,
+                action: {}
+            )
+        }
     }
     .padding()
     .background(Theme.background)

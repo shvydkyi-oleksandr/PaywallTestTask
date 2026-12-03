@@ -62,35 +62,29 @@ struct PaywallViewModelTests {
         #expect(sut.detail(for: monthlyPlan) == .freeTrial(days: 7, period: .month))
     }
 
-    @Test func yearlyPlanDetailShowsMonthlyPriceAndTheAdvertisedSavings() throws {
+    @Test func yearlyPlanDetailShowsMonthlyPriceAndCalculatedSavings() throws {
         let expectedPrice = try #require(Decimal(string: "10.8325"), "$129.99 / 12")
+        let savings = try #require(sut.savings(for: yearlyPlan))
 
+        // $129.99 against 12 × $14.99 saves 27.7%.
+        #expect(abs(savings - 0.27735) < 0.0001)
         #expect(sut.detail(for: yearlyPlan) == .monthlyEquivalent(
             price: expectedPrice,
             currencyCode: "USD",
-            savings: 0.3
+            savings: savings
         ))
     }
 
-    @Test func savingsAreCalculatedFromThePricesWhenNotAdvertised() throws {
-        let plan = yearlyPlan.withAdvertisedSavings(nil)
-
-        // $129.99 against 12 × $14.99 = $179.88 saves 27.7%.
-        let savedFraction = try #require(sut.savings(for: plan))
-        #expect(abs(savedFraction - 0.27735) < 0.0001)
-    }
-
-    @Test func yearlyPlanHasNoSavingsWithoutAMonthlyPlanOrAdvertisedFigure() {
-        let plan = yearlyPlan.withAdvertisedSavings(nil)
+    @Test func yearlyPlanHasNoSavingsWithoutAMonthlyPlan() {
         let sut = PaywallViewModel(
-            configuration: .fixture(plans: [plan]),
+            configuration: .fixture(plans: [yearlyPlan]),
             purchaseService: purchaseService,
             analytics: analytics,
             onDismiss: {}
         )
 
-        #expect(sut.detail(for: plan) == .monthlyEquivalent(
-            price: plan.monthlyEquivalentPrice,
+        #expect(sut.detail(for: yearlyPlan) == .monthlyEquivalent(
+            price: yearlyPlan.monthlyEquivalentPrice,
             currencyCode: "USD",
             savings: nil
         ))
@@ -116,7 +110,8 @@ struct PaywallViewModelTests {
 
         await sut.purchaseSelectedPlan()
 
-        #expect(sut.state == .failure(.purchase, message: PurchaseError.paymentFailed.localizedDescription))
+        let expectedMessage = String(localized: .errorPaymentFailed)
+        #expect(sut.state == .failure(.purchase, message: expectedMessage))
         #expect(sut.alert?.title == String(localized: .alertPurchaseFailedTitle))
     }
 
@@ -161,7 +156,8 @@ struct PaywallViewModelTests {
 
         await sut.restorePurchases()
 
-        #expect(sut.state == .failure(.restore, message: PurchaseError.nothingToRestore.localizedDescription))
+        let expectedMessage = String(localized: .errorNothingToRestore)
+        #expect(sut.state == .failure(.restore, message: expectedMessage))
         #expect(sut.alert?.title == String(localized: .alertRestoreFailedTitle))
     }
 
@@ -173,6 +169,27 @@ struct PaywallViewModelTests {
     }
 
     // MARK: - Dismissal
+
+    @Test(arguments: [
+        (LegalDocument.termsOfUse, String(localized: .footerTermsOfUse)),
+        (LegalDocument.privacyPolicy, String(localized: .footerPrivacyPolicy)),
+    ])
+    func legalDocumentShowsAndDismissesItsPlaceholder(
+        document: LegalDocument,
+        expectedTitle: String
+    ) {
+        sut.showLegalDocument(document)
+
+        #expect(sut.alert?.title == expectedTitle)
+        #expect(sut.alert?.message == String(localized: .alertLegalDocumentPlaceholder))
+        #expect(analytics.events == [.legalDocumentTapped(document)])
+
+        sut.isShowingAlert = false
+
+        #expect(sut.alert == nil)
+        #expect(sut.state == .idle)
+        #expect(dismissCounter.count == 0)
+    }
 
     @Test func dismissingTheSuccessAlertClosesThePaywall() async {
         await sut.purchaseSelectedPlan()

@@ -6,7 +6,7 @@ struct PaywallFooterView: View {
     let state: PurchaseState
     let onPurchase: () -> Void
     let onRestore: () -> Void
-    let onOpenLegalDocument: (LegalDocument) -> Void
+    let onShowLegalDocument: (LegalDocument) -> Void
 
     var body: some View {
         VStack(spacing: 12) {
@@ -62,7 +62,7 @@ struct PaywallFooterView: View {
             axis: axis,
             isRestoring: state == .loading(.restore),
             onRestore: onRestore,
-            onOpenLegalDocument: onOpenLegalDocument
+            onShowLegalDocument: onShowLegalDocument
         )
     }
 }
@@ -73,7 +73,7 @@ struct PaywallFooterView: View {
         state: .idle,
         onPurchase: {},
         onRestore: {},
-        onOpenLegalDocument: { _ in }
+        onShowLegalDocument: { _ in }
     )
     .background(Theme.background)
 }
