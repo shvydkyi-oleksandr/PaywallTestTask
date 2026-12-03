@@ -7,6 +7,9 @@ struct PaywallFooterView: View {
     let onPurchase: () -> Void
     let onRestore: () -> Void
     let onShowLegalDocument: (LegalDocument) -> Void
+    /// How far the links' 44-point tap areas reach below the footer, into the home indicator's inset.
+    /// Zero where there's no inset, such as on an iPhone SE, so the link text stays clear of the screen edge.
+    var bottomOverlap: CGFloat = 0
 
     var body: some View {
         VStack(spacing: 12) {
@@ -36,8 +39,8 @@ struct PaywallFooterView: View {
                 footerLinks(axis: .vertical)
             }
             // The mockup puts the link text just above the home indicator, so the lower part of
-            // each link's 44-point tap area overlaps that inset, as the system's own bottom bars do.
-            .padding(.bottom, -14)
+            // each link's tap area overlaps that inset, as the system's own bottom bars do.
+            .padding(.bottom, -bottomOverlap)
         }
         .padding(.horizontal, Theme.horizontalPadding)
         .padding(.top, 16)

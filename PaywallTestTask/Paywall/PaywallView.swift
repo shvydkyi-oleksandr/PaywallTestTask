@@ -3,7 +3,6 @@ import SwiftUI
 struct PaywallView: View {
     @StateObject private var viewModel: PaywallViewModel
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .body) private var minimumHeightForPinnedFooter: CGFloat = 720
 
     init(
         configuration: PaywallConfiguration,
@@ -22,11 +21,15 @@ struct PaywallView: View {
     }
 
     var body: some View {
-        GeometryReader { viewport in
-            let pinsFooter = viewport.size.height >= minimumHeightForPinnedFooter
-                && !dynamicTypeSize.isAccessibilitySize
-
-            paywallContent(pinsFooter: pinsFooter)
+        // Respects the safe area, so its insets are the device's own, such as the home indicator's.
+        GeometryReader { window in
+            scrollingContent
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if pinsFooter {
+                        footer(bottomOverlap: min(14, window.safeAreaInsets.bottom))
+                            .background(Theme.background)
+                    }
+                }
         }
         .overlay(alignment: .topTrailing) {
             CloseButton(action: viewModel.close)
@@ -46,11 +49,10 @@ struct PaywallView: View {
         }
     }
 
-    /// On short screens, scrolling reveals the prices before the purchase button.
-    private func paywallContent(pinsFooter: Bool) -> some View {
+    private var scrollingContent: some View {
         GeometryReader { proxy in
             ScrollView {
-                VStack(spacing: 0) {
+                PaywallContentLayout(minimumHeight: proxy.size.height) {
                     PaywallHeaderView(title: configuration.title, subtitle: configuration.subtitle)
 
                     VStack(alignment: .leading, spacing: 16) {
@@ -60,9 +62,6 @@ struct PaywallView: View {
                     }
                     .padding(.horizontal, 24)
                     .padding(.top, 16)
-
-                    // Takes up any extra height, so the plans stay next to the button on tall screens.
-                    Spacer(minLength: 32)
 
                     VStack(spacing: 10) {
                         ForEach(configuration.plans) { plan in
@@ -76,40 +75,37 @@ struct PaywallView: View {
                         }
                     }
                     .padding(.horizontal, Theme.horizontalPadding)
-                    .frame(maxWidth: Theme.contentMaxWidth)
 
                     if pinsFooter == false {
-                        footer()
-                            .frame(maxWidth: Theme.contentMaxWidth)
-                            .padding(.bottom, 24)
+                        footer(bottomOverlap: 0)
+                            .padding(.bottom, 10)
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
         }
         // The artwork runs up under the status bar, as in the mockup.
         .ignoresSafeArea(edges: .top)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if pinsFooter {
-                footer()
-                    .frame(maxWidth: Theme.contentMaxWidth)
-                    .frame(maxWidth: .infinity)
-                    .background(Theme.background)
-            }
-        }
+    }
+
+    /// Keeps the purchase button on screen at standard text sizes, where `PaywallContentLayout` shrinks the
+    /// artwork so the plans fit above it. At accessibility sizes a pinned footer would cover most of the
+    /// screen, so it scrolls after the plans instead.
+    private var pinsFooter: Bool {
+        dynamicTypeSize.isAccessibilitySize == false
     }
 
     private var configuration: PaywallConfiguration {
         viewModel.configuration
     }
 
-    private func footer() -> PaywallFooterView {
+    private func footer(bottomOverlap: CGFloat) -> PaywallFooterView {
         PaywallFooterView(
             callToAction: viewModel.callToAction,
             state: viewModel.state,
             onPurchase: purchase,
             onRestore: restore,
-            onShowLegalDocument: viewModel.showLegalDocument
+            onShowLegalDocument: viewModel.showLegalDocument,
+            bottomOverlap: bottomOverlap
         )
     }
 
@@ -140,7 +136,7 @@ struct PaywallView: View {
         .environment(\.dynamicTypeSize, .accessibility5)
 }
 
-/// iPhone SE size (375 × 667): the plans and footer scroll together.
+/// iPhone SE size (375 × 667): the artwork shrinks so the plans fit above the purchase button.
 /// Pick an iPhone SE in the canvas device menu to include the status bar.
 #Preview("Small screen") {
     makePreviewPaywall()

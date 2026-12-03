@@ -1,7 +1,7 @@
 import XCTest
 
-/// Checks the task's requirements in the running app: the paywall is the launch screen, each state can be
-/// reached, and the screen passes Apple's accessibility audit in both languages.
+/// Checks the task's requirements in the running app: the paywall is the launch screen, the loading, disabled,
+/// success and error states can be reached, and the screen passes Apple's accessibility audit in both languages.
 final class PaywallTestTaskUITests: XCTestCase {
     private let timeout = 5.0
 
@@ -44,6 +44,40 @@ final class PaywallTestTaskUITests: XCTestCase {
         alert.buttons["OK"].tap()
 
         XCTAssertTrue(app.buttons["home.showPaywallButton"].waitForExistence(timeout: timeout))
+    }
+
+    @MainActor
+    func testPurchaseShowsLoadingAndDisablesTheControls() {
+        let app = launchApp()
+
+        let primaryButton = app.buttons["paywall.primaryButton"]
+        XCTAssertTrue(primaryButton.waitForExistence(timeout: timeout))
+        primaryButton.tap()
+
+        // The simulated purchase takes 1.5 seconds, so these run while it's loading.
+        XCTAssertEqual(primaryButton.label, "Purchasing")
+        XCTAssertFalse(primaryButton.isEnabled)
+        XCTAssertFalse(app.buttons["paywall.restoreButton"].isEnabled)
+        XCTAssertFalse(app.buttons["paywall.closeButton"].isEnabled)
+        XCTAssertFalse(app.buttons["com.example.premiumbricks.yearly"].isEnabled)
+    }
+
+    @MainActor
+    func testRestoreAfterAPurchaseSucceeds() {
+        let app = launchApp()
+
+        app.buttons["paywall.primaryButton"].tap()
+        let purchaseAlert = app.alerts["Welcome to Premium Bricks!"]
+        XCTAssertTrue(purchaseAlert.waitForExistence(timeout: timeout))
+        purchaseAlert.buttons["OK"].tap()
+
+        let showPaywallButton = app.buttons["home.showPaywallButton"]
+        XCTAssertTrue(showPaywallButton.waitForExistence(timeout: timeout))
+        showPaywallButton.tap()
+
+        app.buttons["paywall.restoreButton"].tap()
+
+        XCTAssertTrue(app.alerts["Purchases Restored"].waitForExistence(timeout: timeout))
     }
 
     @MainActor

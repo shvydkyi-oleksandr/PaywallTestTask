@@ -64,16 +64,17 @@ PaywallTestTask/
 - **Slightly darker colors than the mockup**, so small text passes the 4.5:1 contrast ratio: secondary text uses iOS's high-contrast grey, and the footer links and the "Best Value" badge use darker shades of the mockup's blue and green.
 - **Dynamic Type.** The plan card uses a custom `Layout` to rearrange the same views as text grows. At accessibility sizes the benefit icons and the badge move above or below their text. The close glyph keeps a size that fits its circle and supports the large content viewer.
 - **Audit filters.** The tests filter the badge's Dynamic Type report and clipping reports for the badge, plan detail, and feature subtitle. These elements were spot-checked at the largest text size.
+- **VoiceOver.** The title is a heading, the plan cards announce which one is selected, and the purchase and restore buttons announce when they're busy.
 - **Previews** show the paywall and the plan cards in English, in Ukrainian and at the largest text size, and the paywall at iPhone SE size.
 
 ## Tests
 
-- 18 unit tests (Swift Testing) cover plan selection, button titles, calculated savings, simulated purchase and restore outcomes, duplicate taps during a purchase, and dismissing legal and purchase alerts.
-- 7 UI tests (XCTest) that run the app: the paywall is the launch screen, the button follows the selected plan, the success and both error states are reachable, the app runs in Ukrainian, and the accessibility audit passes in both languages. Each test sets the app's language, so the results don't depend on the simulator's settings.
+- 22 unit tests (Swift Testing) cover plan selection, button titles, calculated savings, purchase and restore outcomes, duplicate taps during a purchase, dismissing legal and purchase alerts, and the simulated store's rules.
+- 9 UI tests (XCTest) that run the app: the paywall is the launch screen, the button follows the selected plan, the loading state disables every control, purchase and restore succeed, both error states are reachable, the app runs in Ukrainian, and the accessibility audit passes in both languages. Each test sets the app's language, so the results don't depend on the simulator's settings.
 
 Both test targets require iOS 17 or later. Use an installed iPhone simulator from the destinations list.
 
-Both suites passed with Xcode 27.2 (27B52) on an iPhone 18 Pro simulator running iOS 27.2 (24B8117).
+Both suites passed with Xcode 27.2 (27B52) on an iPhone 18 Pro Max simulator running iOS 27.2 (24B8117).
 
 ```bash
 xcodebuild -project PaywallTestTask.xcodeproj -scheme PaywallTestTask -showdestinations
@@ -89,11 +90,12 @@ The task itself was clear: one screen, simulated store actions, the states, and 
 - **Default plan:** Monthly, as in the first mockup frame ("Paywall 1").
 - **Close button and the screen behind the paywall:** the paywall is the app's first screen, so closing it, or subscribing, shows a small placeholder standing in for the rest of the app, with a button to open the paywall again.
 - **After a successful purchase:** an alert confirms it, then the paywall closes.
-- **Light mode only:** the hero artwork has a white background baked in, so the screen doesn't switch to dark mode.
+- **Light mode only:** the hero artwork has a white background baked in, so the app, launch screen included, stays light.
+- **Portrait only on iPhone,** as most paywalls are: in landscape the hero would fill the screen.
 - **Hero image and icons.** The assets come from Figma. The catalog contains 2× and 3× hero PNGs and template SVG icons, with SwiftUI drawing the tinted backgrounds.
 - **Prices** are formatted for the app's locale, for example "14,99 USD" in Ukrainian. In production they would come from the store as display prices.
 - **Short Ukrainian footer links:** "Умови" and "Конфіденційність" instead of the full "Умови використання" and "Політика конфіденційності", so the three links still fit on one line. The catalog comments tell translators to keep these short.
-- **Small and large screens.** On short screens and at accessibility text sizes, the footer scrolls after the plans so the prices appear before the purchase button. Taller layouts at standard text sizes keep the footer pinned. Wide layouts cap the content width.
+- **Small screens and larger text.** The purchase button stays pinned at every standard text size. When the content doesn't fit, as on an iPhone SE or with larger text, the hero artwork shrinks first to keep the plans in view (on an iPhone SE both prices stay visible); whatever still doesn't fit scrolls under the button. At accessibility text sizes a pinned footer would cover most of the screen, so it scrolls after the plans instead.
 - **Xcode 26 support.** The project uses the classic project format. Swift 6.2 isolates some generated string symbols to the main actor, so the preset and legal titles resolve on that actor.
 
 ## How I used AI
@@ -109,5 +111,6 @@ I used Claude Code during development and Codex for the final review, fixes, and
   - The first Ukrainian version didn't fit the screen: wider prices pushed both plan details onto two lines. Shortening the translation wasn't enough, so the plan card now adapts its layout to the text.
   - The accessibility audit found 18 issues on the first run: low contrast, plus every text in the plan cards reported as not scaling because the first adaptive layout swapped views as text grew. Fixing those took a custom layout, darker colors, and keeping the subtitle off the hero image, whose colors the audit was measuring the text against.
   - Cropping the hero to keep it away from the subtitle first shrank the artwork instead of cropping it. A screenshot caught it; the audit didn't.
+  - A later change let the footer scroll on short screens so the prices would show first. On an iPhone SE, and at larger text sizes on a 390×844 iPhone, that pushed the purchase button off the screen. A review on the SE simulator caught it: the button is pinned again, and the hero shrinks to make room.
   - The Figma connector couldn't read a view-only file, so I exported the hero image and icons by hand.
   - The Xcode 26 CI build found actor-isolation errors around generated localization symbols that the Xcode 27 build accepted. Codex adjusted the main-actor lookups and kept the `LocalizedError` descriptions nonisolated.

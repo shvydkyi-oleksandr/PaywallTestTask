@@ -1,6 +1,8 @@
 import SwiftUI
 
 /// The hero artwork, then the title and subtitle on its faded lower edge.
+///
+/// Offered less height than it needs, the artwork shrinks and the text keeps its size; see `PaywallContentLayout`.
 struct PaywallHeaderView: View {
     let title: LocalizedStringResource
     let subtitle: LocalizedStringResource
@@ -26,10 +28,10 @@ struct PaywallHeaderView: View {
                         .scaledToFill()
                 }
                 .clipped()
-                .frame(maxWidth: Theme.contentMaxWidth)
                 .frame(maxWidth: .infinity)
                 .background {
-                    // Extends the artwork's white background when the screen is wider than the image.
+                    // Extends the artwork's white background across the screen when the artwork is
+                    // narrower, as when it shrinks on short screens.
                     LinearGradient(
                         stops: [
                             .init(color: .white, location: 0.94),
@@ -43,6 +45,7 @@ struct PaywallHeaderView: View {
             VStack(spacing: 2) {
                 Text(title)
                     .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
 
                 Text(subtitle)
                     .font(.subheadline)

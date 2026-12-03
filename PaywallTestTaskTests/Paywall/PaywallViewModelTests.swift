@@ -125,7 +125,9 @@ struct PaywallViewModelTests {
         #expect(analytics.events.last == .purchaseCancelled(planID: monthlyPlan.id))
     }
 
-    @Test func controlsAreIgnoredWhilePurchasing() async {
+    // The time limit turns a stuck held purchase into a failure instead of a hang.
+    @Test(.timeLimit(.minutes(1)))
+    func controlsAreIgnoredWhilePurchasing() async {
         purchaseService.holdsPurchase = true
         let purchase = Task { await sut.purchaseSelectedPlan() }
 

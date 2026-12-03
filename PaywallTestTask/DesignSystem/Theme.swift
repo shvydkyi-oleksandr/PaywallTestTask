@@ -23,7 +23,4 @@ enum Theme {
     static let cardCornerRadius = 12.0
     static let buttonCornerRadius = 14.0
     static let primaryButtonHeight = 50.0
-
-    /// Keeps content readable on wide layouts, such as landscape.
-    static let contentMaxWidth = 500.0
 }
